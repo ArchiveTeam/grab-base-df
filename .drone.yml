@@ -15,7 +15,6 @@ steps:
     purge: true
     auto_tag: false
     tags:
-    - latest
     - openssl
     build_args:
     - TLSTYPE=openssl
@@ -51,3 +50,20 @@ steps:
     - nss
     build_args:
     - TLSTYPE=nss
+- name: docker_all
+  image: plugins/docker
+  settings:
+    registry: atdr-writer.meo.ws
+    username:
+      from_secret: atdr_user
+    password:
+      from_secret: atdr_pass
+    repo: atdr-writer.meo.ws/archiveteam/grab-base
+    dockerfile: Dockerfile
+    purge: true
+    auto_tag: false
+    tags:
+    - latest
+    - all
+    build_args:
+    - TLSTYPE=all

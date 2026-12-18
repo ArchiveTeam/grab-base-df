@@ -1,4 +1,4 @@
-ARG TLSTYPE=openssl
+ARG TLSTYPE=all
 FROM atdr.meo.ws/archiveteam/wget-lua:v1.21.3-at-${TLSTYPE} AS wget
 FROM python:3.9-slim-bookworm AS base
 COPY --from=wget /wget /usr/local/bin/wget-lua
@@ -39,7 +39,7 @@ RUN cd /tmp \
  && cp o/pledge /pledge/
 
 FROM base
-LABEL version="20261209.02"
+LABEL version="20261218.01"
 COPY rocks/requirements-0-0.rockspec /tmp/rocks/requirements-0-0.rockspec
 COPY rocks/miniblooms-0.5-2.rockspec /tmp/rocks/miniblooms-0.5-2.rockspec
 COPY rocks/luasocket-3.1.0-2-patches.lua /tmp/rocks/luasocket-3.1.0-2-patches.lua
